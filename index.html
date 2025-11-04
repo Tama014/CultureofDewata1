@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-image: url(BATIK.webp);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url(WAYANG.webp);
+            opacity: 0.6;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            position: relative;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 1001;
+            line-height: 1;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            z-index: 1;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: block;
+            line-height: 1;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:hover::before {
+            width: 80%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #FFD700;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Hero Section - New Design */
+        .hero {
+            margin-top: 70px;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .hero-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        .hero-item:hover::before {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-center {
+            grid-column: 2 / 3;
+            grid-row: 1 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url(BG\ BATIK.webp);
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-center::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 3;
+            padding: 40px;
+            animation: fadeIn 1s ease;
+            position: relative;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-kemenbudaya {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            background: white;
+            border-radius: 50%;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-kemenbudaya img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 1), 
+                         2px 2px 4px rgba(0, 0, 0, 0.8);
+            animation: fadeInUp 1s ease;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 1),
+                         1px 1px 3px rgba(0, 0, 0, 0.8);
+            animation: fadeInUp 1.2s ease;
+            font-weight: 500;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Section */
+        .content-section {
+            min-height: 100vh;
+            padding: 80px 30px;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('BG HERO.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-title {
+            text-align: center;
+            font-size: 42px;
+            color: #FFD700;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        .content-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: white;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .culture-card {
+            position: relative;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(80px) scale(0.9);
+        }
+
+        .culture-card.blur-out {
+            filter: blur(8px);
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+
+        .culture-card.animate-in {
+            animation: slideInUp 0.7s ease forwards;
+        }
+
+        .culture-card.animate-out {
+            animation: slideOutDown 0.5s ease forwards;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes slideOutDown {
+            to {
+                opacity: 0;
+                transform: translateY(80px) scale(0.9);
+            }
+        }
+
+        .culture-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .culture-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(8px);
+            transition: all 0.4s ease;
+            transform: scale(1.1);
+        }
+
+        .culture-card:hover img {
+            filter: blur(0);
+            transform: scale(1.15);
+        }
+
+        .culture-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .culture-name {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .culture-card:hover .culture-name {
+            bottom: 25px;
+            font-size: 26px;
+            color: #FFD700;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .scroll-to-top::before {
+            content: '↑';
+            font-size: 24px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #654321, #8b4513);
+            color: white;
+            padding: 50px 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(255, 215, 0, 0.05) 15px, rgba(255, 215, 0, 0.05) 30px);
+            animation: slidePattern 20s linear infinite;
+        }
+
+        @keyframes slidePattern {
+            from { background-position: 0 0; }
+            to { background-position: 100px 100px; }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h4 {
+            color: #FFD700;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+            padding-left: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: #FFD700;
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: right 0.4s ease;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 20px;
+                padding: 12px 24px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                margin-top: 60px;
+                height: auto;
+                min-height: 500px;
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .hero-item {
+                display: none;
+            }
+
+            .hero-center {
+                grid-column: 1;
+                grid-row: 1;
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .logo-kemenbudaya {
+                width: 100px;
+                height: 100px;
+            }
+
+            .content-title {
+                font-size: 28px;
+            }
+
+            .content-subtitle {
+                font-size: 16px;
+            }
+
+            .culture-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .culture-card {
+                height: 220px;
+            }
+
+            .culture-name {
+                font-size: 18px;
+            }
+
+            .culture-card:hover .culture-name {
+                font-size: 20px;
+            }
+
+            .content-section {
+                padding: 60px 20px;
+                background-attachment: scroll;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .nav-container {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .content-title {
+                font-size: 24px;
+            }
+
+            .culture-card {
+                height: 200px;
+            }
+        }
+
+        /* Tablet */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+            }
+
+            .hero-center {
+                grid-column: 1 / 3;
+                grid-row: 2 / 3;
+            }
+
+            .culture-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-container {
+                padding: 0 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Culture of Dewata</div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#Kebudayaan">Kebudayaan</a></li>
+                <li><a href="#footer">Tentang</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- navbar end -->
+
+    <!-- hero section -->
+    <section class="hero" id="home">
+        <div class="hero-item">
+            <img src="BG HERO.webp" alt="Budaya 1">
+        </div>
+        <div class="hero-center">
+            <div class="hero-content">
+                <div class="logo-kemenbudaya">
+                    <img src="LOGO KEMENTRIAN.webp" alt="Logo Kementrian Kebudayaan"/>
+                </div>
+                <h1>Culture of Dewata</h1>
+                <p>Ayo Jelajahi Kebudayaan Indonesia</p>
+            </div>
+        </div>
+        <div class="hero-item">
+            <img src="BARONG.webp" alt="Budaya 2">
+        </div>
+        <div class="hero-item">
+            <img src="KECAK.webp" alt="Budaya 3">
+        </div>
+        <div class="hero-item">
+            <img src="WAYANG WONG.webp" alt="Budaya 4">
+        </div>
+    </section>
+    <!-- hero section end -->
+
+    <!-- CONTENT -->
+    <section class="content-section" id="Kebudayaan">
+        <div class="content-container">
+            <h2 class="content-title">Mengenal Kebudayaan Bali</h2>
+            <p class="content-subtitle">Kekayaan Budaya dari Seluruh Penjuru Bali</p>
+            <div class="culture-grid">
+                <!-- card 1 -->
+                <a href="https://youtu.be/g5O8gnQh5Po?si=f_ySYJanrnhDyW0-" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="BARONG.webp" alt="Tari Barong">
+                        <div class="culture-name">Tari Barong dari Gianyar</div>
+                    </div>
+                </a>
+                <!-- card 2 -->
+                <a href="https://youtu.be/R_oLemFO59Q?si=O2rqUjDmjpG2Ny4D" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="TRUNA JAYA.webp" alt="Tari Truna Jaya">
+                        <div class="culture-name">Tari Truna Jaya dari Buleleng</div>
+                    </div>
+                </a>
+                <!-- card 3 -->
+                <a href="https://youtu.be/X5V-iS48SmM?si=wNLT_l4YBr7dvokS" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="OKOKAN.webp" alt="Okokan">
+                        <div class="culture-name">Kesenian Okokan dari Tabanan</div>
+                    </div>
+                </a>
+                <!-- card 4 -->
+                <a href="https://youtu.be/wwQM4Lh9hS4?si=wiPKSEQjmC-82XMm" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="WAYANG WONG.webp" alt="Wayang Wong">
+                        <div class="culture-name">Sesolahan Wayang Wong dari Bangli</div>
+                    </div>
+                </a>
+                <!-- card 5 -->
+                <a href="https://youtu.be/9PHoEhhfH9w?si=7tU6U3Z-KJbl1cfX" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="KECAK.webp" alt="Kecak">
+                        <div class="culture-name">Kecak Kolosal dari Denpasar</div>
+                    </div>
+                </a>
+                <!-- card 6 -->
+                <a href="https://youtu.be/uOsjO4n311s?si=xeToSzViWxRnzFVL" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="MEBAYANG.webp" alt="Mebayang">
+                        <div class="culture-name">Mebayang-Bayang dari Klungkung</div>
+                    </div>
+                </a>
+                <!-- card 7 -->
+                <a href="https://youtu.be/GshodThPnd0?si=ycZZyY0KhqKn1nWI" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="PERANG PANDAN.webp" alt="Perang Pandan">
+                        <div class="culture-name">Perang Pandan dari Karangasem</div>
+                    </div>
+                </a>
+                <!-- card 8 -->
+                <a href="https://youtu.be/5ctLBnG-S6I?si=yAIfbch7zgxYy4Wu" target="_blank" style="text-decoration: none;">
+                    <div class="culture-card">
+                        <img src="MAKEPUNG.webp" alt="Makepung">
+                        <div class="culture-name">Makepung dari Jembrana</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- CONTENT END -->
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop"></div>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Tentang GOBUDAYA</h4>
+                <p>Platform digital untuk melestarikan dan memperkenalkan kebudayaan Indonesia ke seluruh dunia.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Link Cepat</h4>
+                <a href="#home">Beranda</a>
+                <a href="#Kebudayaan">Kebudayaan</a>
+                <a href="#footer">Tentang Kami</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Kontak</h4>
+                <p>Email: info@gobudaya.id</p>
+                <p>Telp: +62 21 1234 5678</p>
+                <p>Alamat: Jakarta, Indonesia</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <div class="social-icons">
+                    <div class="social-icon">📘</div>
+                    <div class="social-icon">📷</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 GOBUDAYA - Kebudayaan Indonesia. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Logo click to top
+        document.querySelector('.logo').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollToTop = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTop.classList.add('show');
+            } else {
+                scrollToTop.classList.remove('show');
+            }
+        });
+
+        scrollToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Enhanced Scroll Animation for Culture Cards (In & Out with Mobile Blur)
+        const cards = document.querySelectorAll('.culture-card');
+        let animatedCards = new Set();
+
+        // Detect if mobile device
+        const isMobile = window.innerWidth <= 768;
+
+        const observerOptions = {
+            threshold: isMobile ? [0, 0.15, 0.5, 0.85, 1] : 0.15,
+            rootMargin: isMobile ? '-80px 0px -80px 0px' : '0px 0px -50px 0px'
+        };
+
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const card = entry.target;
+                const cardIndex = Array.from(cards).indexOf(card);
+
+                if (entry.isIntersecting) {
+                    // Card is entering viewport - animate in
+                    if (!animatedCards.has(card)) {
+                        setTimeout(() => {
+                            card.classList.remove('animate-out');
+                            card.classList.remove('blur-out');
+                            card.classList.add('animate-in');
+                            animatedCards.add(card);
+                        }, cardIndex * 100); // Delay based on index
+                    } else {
+                        // Card was already animated, re-animate immediately
+                        card.classList.remove('animate-out');
+                        card.classList.remove('blur-out');
+                        card.classList.add('animate-in');
+                    }
+                } else {
+                    // Card is leaving viewport
+                    if (animatedCards.has(card)) {
+                        card.classList.remove('animate-in');
+                        
+                        // Apply blur effect only on mobile
+                        if (isMobile) {
+                            card.classList.add('blur-out');
+                        } else {
+                            card.classList.add('animate-out');
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all culture cards
+        cards.forEach(card => {
+            cardObserver.observe(card);
+        });
+
+        // Re-initialize observer on window resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                location.reload(); // Reload to reinitialize with new screen size
+            }, 250);
+        });
+    </script>
+</body>
+</html>
